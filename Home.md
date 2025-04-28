@@ -24,3 +24,10 @@ The column 'Shim waits for target' is important for understanding what to expect
 - 3<br>
     Not useful at all. The same outcome can be achieved with the case \#1
 
+---
+
+Planned features for achieving the usecases above:
+- Allow forcing the shim type:
+  - `--win` CLI param: force to be non-console; Will effectively kill the `--no-console` switch
+  - `--console` CLI aparameter:  force to be non-console
+  - &lt;default&gt;: aghere to the target app type  
