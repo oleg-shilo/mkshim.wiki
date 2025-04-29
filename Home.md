@@ -6,8 +6,8 @@ _Based on #3 discussion_
 
 |   |Target type|Executed in terminal| Executed from explorer<br>(visibility)|Shim type|MkShim args|Shim args    |Shim waits for target |Status|
 |---|---        |---                 |---                                    |---      |---        |---          |---                   |---|
-|1  |win        | returns immediately| target UI                             |win      |           |             |yes                   |implemented
-|2  |console    | waits for target   | target console                        |console  |           |             |yes                   |implemented
+|1  |win        | returns immediately| target UI                             |win      |           |             |yes                   |done
+|2  |console    | waits for target   | target console                        |console  |           |             |yes                   |done
 |3  |win        | returns immediately| target UI                             |console  |--app:console  |--mkshim-exit|no                    |planned
 |4  |win        | waits for target   | target UI, shim console               |console  |--app:console  |             |yes                   |planned
 |5  |console    | returns immediately| target console                        |win      |--app:win      |--mkshim-exit|no                    |planned
