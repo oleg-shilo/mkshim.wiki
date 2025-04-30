@@ -4,14 +4,17 @@ _Not all use cases are implemented yet as of 28 Apr 2025._
 
 _Based on #3 discussion_
 
-|   |Target type|Executed in terminal| Executed from explorer<br>(visibility)|Shim type|MkShim args|Shim args    |Shim waits for target |Status|
-|---|---        |---                 |---                                    |---      |---        |---          |---                   |---|
-|1  |win        | returns immediately| target UI                             |win      |           |             |yes                   |done
-|2  |console    | waits for target   | target console                        |console  |           |             |yes                   |done
-|3  |win        | returns immediately| target UI                             |console  |--console  |--mkshim-exit|no                    |planned
-|4  |win        | waits for target   | target UI, shim console               |console  |--console  |             |yes                   |planned
-|5  |console    | returns immediately| target console                        |win      |--win      |--mkshim-exit|no                    |planned
-|6  |console    | returns immediately| target console                        |win      |--win      |             |yes                   |planned
+|   |Target type|Executed in terminal<br>(waits for target)| Executed from explorer<br>(visibility)|Shim type|MkShim args|Shim args    |Shim waits for target |Status|
+|---|---        |---   |---                                    |---      |---        |---          |---                   |---|
+|1  |win        | no   | target UI                             |win      |           |             |yes                   |done
+|2  |console    | yes  | target console                        |console  |           |             |yes                   |done
+|3  |win        | no   | target UI                             |console  |--console  |--mkshim-exit|no                    |planned
+|4  |win        | yes  | target UI, shim console               |console  |--console  |             |yes                   |planned
+|4.1|win        | yes  | target UI                             |console  |--console-hidden  |             |yes                   |planned
+|5  |console    | no   | target console                        |win      |--win      |--mkshim-exit|no                    |planned
+|6  |console    | no   | target console                        |win      |--win      |             |yes                   |planned
+
+_Note \#4.1 is a special case, which simply allows shims for Windows (GUI) applications to be executed without showing the console window. In all other aspects, this case is fully identical to \#4._ 
 
 The column 'Shim waits for target' is important for understanding what to expect when executing the shim with `Process.Start(...)`.
 
